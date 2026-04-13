@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEC LP Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body {
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #00c6ff, #0072ff);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    color: #333;
+    min-height: 100vh;
+}
+@keyframes gradient { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+.landing {
+    height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 20px; background: rgba(0,0,0,0.3);
+}
+.landing h1 { 
+    font-size: 3.5em; background: linear-gradient(45deg, #fff, #00c6ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+.landing p { font-size: 1.3em; margin-bottom: 40px; color: white; }
+.enter-btn {
+    background: linear-gradient(45deg, #2193b0, #6dd5ed); color: white;
+    border: none; padding: 20px 40px; font-size: 1.2em; font-weight: 600;
+    border-radius: 50px; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.main-content { display: none; padding: 20px; }
+.main-content.show { display: block; }
+
+header {
+    text-align: center; padding: 20px; background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px); margin-bottom: 30px; border-radius: 20px;
+}
+header h1 { font-size: 2.2em; color: white; }
+nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
+nav a {
+    color: white; text-decoration: none; padding: 10px 20px;
+    background: rgba(255,255,255,0.2); border-radius: 25px;
+}
+
+.trackers-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; max-width: 1200px; margin: 0 auto 40px;
+}
+.tracker-card {
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(15px);
+    padding: 25px; border-radius: 20px; text-align: center;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+.tracker-title { font-size: 1.4em; font-weight: 600; color: white; margin-bottom: 15px; }
+.progress-bar {
+    width: 100%; height: 12px; background: rgba(255,255,255,0.2);
+    border-radius: 10px; overflow: hidden; margin: 15px 0;
+}
+.progress-fill {
+    height: 100%; background: linear-gradient(90deg, #00c6ff, #0072ff);
+    border-radius: 10px; transition: width 0.5s; width: 0%;
+}
+.task-count { font-size: 1.1em; color: white; }
+.add-task-btn { 
+    background: rgba(0,198,255,0.8); color: white; border: none;
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; margin-top: 10px;
+}
+
+.study-timer {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 30px; border-radius: 25px; max-width: 400px; margin: 40px auto;
+    color: white;
+}
+.timer-display { font-size: 4em; font-weight: 700; margin-bottom: 20px; }
+.timer-controls { display: flex; gap: 15px; justify-content: center; }
+.timer-btn {
+    padding: 15px 25px; border: none; border-radius: 25px;
+    font-size: 1.1em; cursor: pointer;
+}
+.start-btn { background: #00c6ff; color: white; }
+.stop-btn { background: #1e3c72; color: white; }
+.reset-btn { background: #6dd5ed; color: #333; }
+
+.task-list { margin-top: 20px; text-align: left; }
+.task-item {
+    background: rgba(255,255,255,0.2); padding: 12px; margin: 8px 0;
+    border-radius: 10px; display: flex; justify-content: space-between;
+    align-items: center; cursor: pointer;
+}
+.task-complete { opacity: 0.6; text-decoration: line-through; }
+
+.card { 
+    background: rgba(255,255,255,0.1); padding: 25px; border-radius: 20px;
+    margin: 20px auto; max-width: 900px; text-align: center;
+}
+iframe { width: 100%; height: 400px; border-radius: 15px; border: none; max-width: 700px; }
+.btn { 
+    background: linear-gradient(45deg, #00c6ff, #0072ff); color: white;
+    border: none; padding: 12px 24px; border-radius: 25px; cursor: pointer;
+}
+
+footer { text-align: center; padding: 30px; color: white; background: rgba(0,0,0,0.2); margin-top: 60px; }
+</style>
+</head>
+<body>
+
+<div id="landing" class="landing">
+    <h1>APEC LP Study Hub Prototype</h1>
+    <p>YOUR PERSONAL TRACKER</p>
+    <button class="enter-btn" onclick="enterSite()">Start Tracking</button>
+</div>
+
+<div id="main-content" class="main-content">
+    <header>
+        <h1><i class="fas fa-chart-line"></i> APEC LP Study Hub</h1>
+        <nav>
+            <a href="#trackers">Trackers</a>
+            <a href="#timer">Study Timer</a>
+            <a href="#study-hub">Motivation</a>
+            <a href="#presentation">Research</a>
+        </nav>
+    </header>
+
+    <!-- TRACKERS -->
+    <section id="trackers">
+        <div class="trackers-grid">
+            <div class="tracker-card">
+                <div class="tracker-title">IPBA</div>
+                <div class="progress-bar"><div class="progress-fill" id="ipba-progress"></div></div>
+                <div class="task-count" id="ipba-count">0/10 Completed</div>
+                <button class="add-task-btn" onclick="addTask('ipba')">+ Add Task</button>
+                <div id="ipba-tasks" class="task-list"></div>
+            </div>
+            <div class="tracker-card">
+                <div class="tracker-title">OA</div>
+                <div class="progress-bar"><div class="progress-fill" id="oa-progress"></div></div>
+                <div class="task-count" id="oa-count">0/8 Completed</div>
+                <button class="add-task-btn" onclick="addTask('oa')">+ Add Task</button>
+                <div id="oa-tasks" class="task-list"></div>
+            </div>
+            <div class="tracker-card">
+                <div class="tracker-title">EG</div>
+                <div class="progress-bar"><div class="progress-fill" id="eg-progress"></div></div>
+                <div class="task-count" id="eg-count">0/6 Completed</div>
+                <button class="add-task-btn" onclick="addTask('eg')">+ Add Task</button>
+                <div id="eg-tasks" class="task-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMER -->
+    <section id="timer" class="study-timer">
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-controls">
+            <button class="timer-btn start-btn" onclick="startTimer()">▶️ Start</button>
+            <button class="timer-btn stop-btn" onclick="stopTimer()">⏸️ Pause</button>
+            <button class="timer-btn reset-btn" onclick="resetTimer()">🔄 Reset</button>
+        </div>
+    </section>
+
+    <!-- MOTIVATION -->
+    <section id="study-hub" class="card">
+        <h2>💡 Motivation of the Day</h2>
+        <button class="btn" onclick="randomStudyTip()">Inspire Me</button>
+        <div id="study-tip" style="margin-top: 20px; color: white; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 15px;">
+            Click for motivation
+        </div>
+    </section>
+
+    <footer>© 2026 APEC LP Study Hub</footer>
+</div>
+
+<script>
+let tasks = {
+    ipba: JSON.parse(localStorage.getItem('ipbaTasks')) || [],
+    oa: JSON.parse(localStorage.getItem('oaTasks')) || [],
+    eg: JSON.parse(localStorage.getItem('egTasks')) || []
+};
+
+function updateProgress(type) {
+    const totals = { ipba: 10, oa: 8, eg: 6 };
+    const completed = tasks[type].filter(t => t.completed).length;
+    const progress = (completed / totals[type]) * 100;
+    document.getElementById(type + '-progress').style.width = progress + '%';
+    document.getElementById(type + '-count').textContent = `${completed}/${totals[type]} Completed`;
+    localStorage.setItem(type + 'Tasks', JSON.stringify(tasks[type]));
+}
+
+function addTask(type) {
+    const text = prompt('Enter task:');
+    if (!text) return;
+    tasks[type].push({ text, completed: false });
+    render(type);
+    updateProgress(type);
+}
+
+function render(type) {
+    const container = document.getElementById(type + '-tasks');
+    container.innerHTML = tasks[type].map((t, i) => `
+        <div class="task-item ${t.completed ? 'task-complete' : ''}" onclick="toggle('${type}', ${i})">
+            ${t.text}
+        </div>
+    `).join('');
+}
+
+function toggle(type, i) {
+    tasks[type][i].completed = !tasks[type][i].completed;
+    render(type);
+    updateProgress(type);
+}
+
+// TIMER
+let timerTime = 25 * 60, interval;
+function updateTimer() {
+    const m = Math.floor(timerTime / 60);
+    const s = timerTime % 60;
+    document.getElementById('timer-display').textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+function startTimer() {
+    if (interval) return;
+    interval = setInterval(() => {
+        if (timerTime > 0) {
+            timerTime--;
+            updateTimer();
+        }
+    }, 1000);
+}
+function stopTimer() { clearInterval(interval); interval = null; }
+function resetTimer() { stopTimer(); timerTime = 25 * 60; updateTimer(); }
+
+// MOTIVATION
+const studyTips = [
+"Stay consistent. That's where results come from.",
+"Discipline beats motivation.",
+"Small progress is still progress.",
+"Focus on your goal, not distractions.",
+"You are capable of more than you think."
+];
+function randomStudyTip() {
+    document.getElementById('study-tip').textContent = studyTips[Math.floor(Math.random()*studyTips.length)];
+}
+
+// FIXED MISSING FUNCTION
+function enterSite() {
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('main-content').classList.add('show');
+    ['ipba','oa','eg'].forEach(type => {
+        render(type);
+        updateProgress(type);
+    });
+    updateTimer();
+}
+</script>
+
+</body>
+</html>
